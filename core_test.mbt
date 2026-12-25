@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 enum TestMsg {
   Add(Int32)
   Rendered
@@ -7,10 +8,11 @@ enum TestMsg {
   AnyEvent(String)
   ResizeSeen(Int32, Int32)
   Clicked(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
-suberror AttemptFailed derive(Debug)
+#derive(Debug)
+suberror AttemptFailed
 
 ///|
 fn test_emit(log : Array[TestMsg]) -> @rabbita_tui.Emit[TestMsg] {

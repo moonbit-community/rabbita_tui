@@ -575,7 +575,7 @@ fn split_safe_print(value : String) -> Array[String] {
   let mut start = 0
   let mut index = 0
   while index < value.length() {
-    if value.code_unit_at(index) == Int32::to_uint16('\n'.to_int()) {
+    if value[index] == Int32::to_uint16('\n'.to_int()) {
       lines.push(trim_safe_print_cr(value[start:index].to_owned()))
       start = index + 1
     }
@@ -591,7 +591,7 @@ fn split_safe_print(value : String) -> Array[String] {
 #coverage.skip
 fn trim_safe_print_cr(value : String) -> String {
   if value.length() > 0 &&
-    value.code_unit_at(value.length() - 1) == Int32::to_uint16('\r'.to_int()) {
+    value[value.length() - 1] == Int32::to_uint16('\r'.to_int()) {
     value[:value.length() - 1].to_owned()
   } else {
     value

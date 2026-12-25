@@ -1,36 +1,41 @@
 ///|
+#derive(Eq, Debug)
 pub(all) struct Size {
   width : Int32
   height : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Point {
   x : Int32
   y : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Color {
   Default
   Ansi(Int32)
   Rgb(Int32, Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Align {
   Start
   Center
   End
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Edge {
   top : Int32
   right : Int32
   bottom : Int32
   left : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Edge::all(value : Int32) -> Edge {
@@ -68,6 +73,7 @@ pub fn Edge::trbl(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Border {
   NoBorder
   Normal
@@ -75,9 +81,10 @@ pub(all) enum Border {
   Square
   Double
   Thick
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Style {
   fg : Color
   bg : Color
@@ -97,7 +104,7 @@ pub(all) struct Style {
   align_set : Bool
   clip_width : Int32
   clip_height : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Style::default() -> Style {
@@ -281,6 +288,7 @@ pub fn Style::merge(self : Style, next : Style) -> Style {
 }
 
 ///|
+#derive(Eq, Debug)
 enum Node {
   Empty
   Text(String, Style)
@@ -295,9 +303,10 @@ enum Node {
   Aligned(Node, Align, Align)
   Placed(Node, Size, Align, Align)
   Fill(String, Style)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Key {
   Char(String)
   Enter
@@ -319,9 +328,10 @@ pub(all) enum Key {
   Modified(Key, KeyModifiers)
   Function(Int32)
   Unknown(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct KeyModifiers {
   shift : Bool
   alt : Bool
@@ -329,7 +339,7 @@ pub(all) struct KeyModifiers {
   super_key : Bool
   hyper : Bool
   meta : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn KeyModifiers::none() -> KeyModifiers {
@@ -377,6 +387,7 @@ pub fn KeyModifiers::meta(self : KeyModifiers, enabled : Bool) -> KeyModifiers {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MouseButton {
   Primary
   Middle
@@ -384,32 +395,36 @@ pub(all) enum MouseButton {
   WheelUp
   WheelDown
   Other(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MouseAction {
   Press
   Release
   Drag
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum MouseMode {
   MouseOff
   MouseCellMotion
   MouseButtonMotion
   MouseAllMotion
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Mouse {
   button : MouseButton
   action : MouseAction
   x : Int32
   y : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Event {
   Key(Key)
   Mouse(Mouse)
@@ -420,25 +435,28 @@ pub(all) enum Event {
   Tick(Int64)
   Quit
   UnknownEvent(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ProgramExit {
   ProgramQuit
   ProgramCancelled
   ProgramTimedOut
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ProgramRuntimeResult[Model] {
   model : Model
   exit : ProgramExit
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct CancelToken {
   mut cancelled : Bool
-} derive(Debug)
+}
 
 ///|
 pub fn CancelToken::new() -> CancelToken {
@@ -456,6 +474,7 @@ pub fn CancelToken::is_cancelled(self : CancelToken) -> Bool {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ProgramOptions {
   alternate_screen : Bool
   mouse_mode : MouseMode
@@ -466,7 +485,7 @@ pub(all) struct ProgramOptions {
   renderer_fps : Int32
   max_messages_per_frame : Int32
   resize_poll_millis : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn ProgramOptions::default() -> ProgramOptions {
@@ -578,6 +597,7 @@ pub fn ProgramOptions::resize_poll_millis(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TerminalCommand {
   QuitProgram
   Repaint
@@ -597,11 +617,12 @@ pub(all) enum TerminalCommand {
   EnableFocusEvents
   DisableFocusEvents
   SetWindowTitle(String)
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) suberror TerminalError {
   UnsupportedPlatform
   NotATty(String)
   NativeError(String)
-} derive(Eq, Debug)
+}

@@ -92,18 +92,20 @@ using @tui {
 using @widgets {status_line}
 
 ///|
+#derive(Eq, Debug)
 enum Msg {
   KeyPressed(Key)
   Resize(Size)
   Quit
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct Model {
   count : Int32
   width : Int32
   height : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 fn initial_model() -> Model {

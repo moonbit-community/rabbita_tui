@@ -524,11 +524,12 @@ fn[Msg] collect_subscription(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct HeadlessOptions {
   size : Size
   render : Bool
   max_steps : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn HeadlessOptions::default() -> HeadlessOptions {

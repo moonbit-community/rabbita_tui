@@ -1,7 +1,8 @@
 ///|
+#derive(Eq, Debug)
 pub(all) struct Frame {
   lines : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Frame::from_node(node : Node, size : Size) -> Frame {
@@ -771,7 +772,7 @@ fn take_ansi_width(value : String, width : Int32) -> String {
       saw_escape = true
       index = end
     } else {
-      let char = Int32::unsafe_to_char(value.code_unit_at(index).to_int())
+      let char = Int32::unsafe_to_char(value[index].to_int())
       let char_width = display_width(char.to_string())
       if used + char_width > width {
         break
@@ -790,15 +791,15 @@ fn take_ansi_width(value : String, width : Int32) -> String {
 ///|
 fn is_ansi_escape_start(value : String, index : Int32) -> Bool {
   index + 1 < value.length() &&
-  value.code_unit_at(index) == Int32::to_uint16(0x1b) &&
-  value.code_unit_at(index + 1) == Int32::to_uint16('['.to_int())
+  value[index] == Int32::to_uint16(0x1b) &&
+  value[index + 1] == Int32::to_uint16('['.to_int())
 }
 
 ///|
 fn ansi_escape_end(value : String, start : Int32) -> Int32 {
   let mut index = start
   while index < value.length() {
-    let code = value.code_unit_at(index).to_int()
+    let code = value[index].to_int()
     index += 1
     if code >= 0x40 && code <= 0x7e {
       break

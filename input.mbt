@@ -5,9 +5,10 @@ pub fn parse_input(bytes : Bytes) -> Array[Event] {
 }
 
 ///|
+#derive(Eq, Debug)
 struct InputDecoder {
   pending : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 let max_pending_input_bytes = 4096
@@ -458,7 +459,7 @@ fn split_char(value : String, sep : Char) -> Array[String] {
   let mut start = 0
   let mut index = 0
   while index < value.length() {
-    if value.code_unit_at(index) == Int32::to_uint16(sep.to_int()) {
+    if value[index] == Int32::to_uint16(sep.to_int()) {
       out.push(value[start:index].to_owned())
       start = index + 1
     }
@@ -474,8 +475,7 @@ fn starts_with_ascii(bytes : Bytes, index : Int32, value : String) -> Bool {
     return false
   }
   for offset in 0..<value.length() {
-    if value.code_unit_at(offset) !=
-      Int32::to_uint16(bytes[index + offset].to_int()) {
+    if value[offset] != Int32::to_uint16(bytes[index + offset].to_int()) {
       return false
     }
   }
