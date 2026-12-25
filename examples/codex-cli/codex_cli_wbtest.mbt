@@ -318,7 +318,7 @@ async fn resized_scripted_model(width : Int32, height : Int32) -> CodexModel {
 
 ///|
 fn model_with_many_entries(width : Int32, height : Int32) -> CodexModel {
-  let mut transcript = Vector::new()
+  let mut transcript = Vector::empty()
   for index in 0..<16 {
     transcript = transcript.push({
       role: Assistant,

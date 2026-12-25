@@ -29,25 +29,29 @@ using @widgets {keymap, status_line, type Textarea, type TextareaMsg}
 using @vector {type Vector}
 
 ///|
+#derive(Eq, Debug)
 enum Role {
   User
   Assistant
   Tool
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct Entry {
   role : Role
   text : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct RenderLine {
   text : String
   style : Style
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct CodexModel {
   transcript : Vector[Entry]
   prompt : Textarea
@@ -61,9 +65,10 @@ struct CodexModel {
   width : Int32
   height : Int32
   status : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum CodexMsg {
   KeyPressed(Key)
   MouseSeen(Mouse)
@@ -71,7 +76,7 @@ enum CodexMsg {
   FocusChanged(Bool)
   StreamChunk
   Resize(Size)
-} derive(Eq, Debug)
+}
 
 ///|
 fn initial_model() -> CodexModel {
@@ -88,7 +93,7 @@ fn initial_model() -> CodexModel {
     ]),
     prompt: Textarea(placeholder="Ask Codex to change the code..."),
     draft_prompt: "",
-    history: Vector::new(),
+    history: Vector::empty(),
     history_index: -1,
     active_menu: 0,
     scroll_offset: 0,
@@ -646,7 +651,7 @@ fn line_with_prompt_cursor(line : String, column : Int32) -> String {
   } else {
     line.offset_of_nth_char(column).unwrap_or(line.length())
   }
-  let out = StringBuilder(size_hint=line.length() + 1)
+  let out = StringBuilder(capacity=line.length() + 1)
   out.write_view(line[:offset])
   out.write_char('█')
   out.write_view(line[offset:])

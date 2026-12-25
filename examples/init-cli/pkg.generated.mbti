@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/rabbita_tui/examples/init-cli"
 
 import {
@@ -10,13 +10,17 @@ import {
 // Errors
 
 // Types and methods
-type InitModel derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type InitModel
 
-type InitMsg derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type InitMsg
 
-type InitStep derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type InitStep
 
-type TemplateInfo derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type TemplateInfo
 
 // Type aliases
 

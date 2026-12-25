@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/rabbita_tui/examples/runtime-lab"
 
 import {
@@ -10,9 +10,11 @@ import {
 // Errors
 
 // Types and methods
-type LabModel derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type LabModel
 
-type LabMsg derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type LabMsg
 
 // Type aliases
 

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/rabbita_tui/examples/codex-cli"
 
 import {
@@ -10,15 +10,20 @@ import {
 // Errors
 
 // Types and methods
-type CodexModel derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type CodexModel
 
-type CodexMsg derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type CodexMsg
 
-type Entry derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Entry
 
-type RenderLine derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type RenderLine
 
-type Role derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Role
 
 // Type aliases
 

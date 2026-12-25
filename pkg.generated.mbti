@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/rabbita_tui"
 
 import {
@@ -140,11 +140,12 @@ pub fn vstack(gap? : Int32, style? : Style, Array[Node]) -> Node
 pub fn wrap_text(String, Int32) -> Array[String]
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror TerminalError {
   UnsupportedPlatform
   NotATty(String)
   NativeError(String)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn TerminalError::equal(Self, Self) -> Bool
 #deprecated
@@ -153,11 +154,12 @@ pub fn TerminalError::not_equal(Self, Self) -> Bool
 pub fn TerminalError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Align {
   Start
   Center
   End
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Align::equal(Self, Self) -> Bool
 #deprecated
@@ -165,6 +167,7 @@ pub fn Align::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Align::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Border {
   NoBorder
   Normal
@@ -172,7 +175,7 @@ pub(all) enum Border {
   Square
   Double
   Thick
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Border::equal(Self, Self) -> Bool
 #deprecated
@@ -180,9 +183,10 @@ pub fn Border::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Border::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct CancelToken {
   mut cancelled : Bool
-} derive(@debug.Debug)
+}
 pub fn CancelToken::cancel(Self) -> Unit
 pub fn CancelToken::is_cancelled(Self) -> Bool
 pub fn CancelToken::new() -> Self
@@ -229,11 +233,12 @@ pub fn Cmd::terminal_commands(Self) -> Array[TerminalCommand]
 pub fn Cmd::tick(Int32, Self) -> Self
 pub fn Cmd::write(String) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Color {
   Default
   Ansi(Int32)
   Rgb(Int32, Int32, Int32)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Color::equal(Self, Self) -> Bool
 #deprecated
@@ -241,12 +246,13 @@ pub fn Color::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Color::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Edge {
   top : Int32
   right : Int32
   bottom : Int32
   left : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Edge::all(Int32) -> Self
 #deprecated
 pub fn Edge::equal(Self, Self) -> Bool
@@ -266,6 +272,7 @@ pub fn[A, B] Emit::map(Self[A], (B) -> A) -> Self[B]
 pub fn[Msg] Emit::new((Msg) -> Unit) -> Self[Msg]
 pub fn[Msg] Emit::send(Self[Msg], Msg) -> Unit
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Event {
   Key(Key)
   Mouse(Mouse)
@@ -276,7 +283,7 @@ pub(all) enum Event {
   Tick(Int64)
   Quit
   UnknownEvent(String)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Event::equal(Self, Self) -> Bool
 #deprecated
@@ -284,9 +291,10 @@ pub fn Event::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Event::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Frame {
   lines : Array[String]
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Frame::equal(Self, Self) -> Bool
 pub fn Frame::from_node(Node, Size) -> Self
@@ -296,11 +304,12 @@ pub fn Frame::not_equal(Self, Self) -> Bool
 pub fn Frame::to_repr(Self) -> @debug.Repr
 pub fn Frame::to_string(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct HeadlessOptions {
   size : Size
   render : Bool
   max_steps : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn HeadlessOptions::default() -> Self
 #deprecated
 pub fn HeadlessOptions::equal(Self, Self) -> Bool
@@ -312,7 +321,8 @@ pub fn HeadlessOptions::size(Self, Size) -> Self
 #deprecated
 pub fn HeadlessOptions::to_repr(Self) -> @debug.Repr
 
-type InputDecoder derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type InputDecoder
 #deprecated
 pub fn InputDecoder::equal(Self, Self) -> Bool
 #deprecated
@@ -320,6 +330,7 @@ pub fn InputDecoder::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn InputDecoder::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Key {
   Char(String)
   Enter
@@ -341,7 +352,7 @@ pub(all) enum Key {
   Modified(Key, KeyModifiers)
   Function(Int32)
   Unknown(String)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Key::equal(Self, Self) -> Bool
 #deprecated
@@ -349,6 +360,7 @@ pub fn Key::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Key::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct KeyModifiers {
   shift : Bool
   alt : Bool
@@ -356,7 +368,7 @@ pub(all) struct KeyModifiers {
   super_key : Bool
   hyper : Bool
   meta : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn KeyModifiers::alt(Self, Bool) -> Self
 pub fn KeyModifiers::ctrl(Self, Bool) -> Self
 #deprecated
@@ -371,12 +383,13 @@ pub fn KeyModifiers::super_key(Self, Bool) -> Self
 #deprecated
 pub fn KeyModifiers::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Mouse {
   button : MouseButton
   action : MouseAction
   x : Int32
   y : Int32
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Mouse::equal(Self, Self) -> Bool
 #deprecated
@@ -384,11 +397,12 @@ pub fn Mouse::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Mouse::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MouseAction {
   Press
   Release
   Drag
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn MouseAction::equal(Self, Self) -> Bool
 #deprecated
@@ -396,6 +410,7 @@ pub fn MouseAction::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn MouseAction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MouseButton {
   Primary
   Middle
@@ -403,7 +418,7 @@ pub(all) enum MouseButton {
   WheelUp
   WheelDown
   Other(Int32)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn MouseButton::equal(Self, Self) -> Bool
 #deprecated
@@ -411,12 +426,13 @@ pub fn MouseButton::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn MouseButton::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MouseMode {
   MouseOff
   MouseCellMotion
   MouseButtonMotion
   MouseAllMotion
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn MouseMode::equal(Self, Self) -> Bool
 #deprecated
@@ -424,7 +440,8 @@ pub fn MouseMode::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn MouseMode::to_repr(Self) -> @debug.Repr
 
-type Node derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Node
 #deprecated
 pub fn Node::equal(Self, Self) -> Bool
 #deprecated
@@ -432,10 +449,11 @@ pub fn Node::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Node::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Point {
   x : Int32
   y : Int32
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Point::equal(Self, Self) -> Bool
 #deprecated
@@ -472,11 +490,12 @@ pub fn[Model, Msg] Program::step(Self[Model, Msg], Emit[Msg], Msg) -> Cmd
 pub fn[Model, Msg] Program::subscriptions(Self[Model, Msg]) -> Sub[Msg]
 pub fn[Model, Msg] Program::view(Self[Model, Msg]) -> Node
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ProgramExit {
   ProgramQuit
   ProgramCancelled
   ProgramTimedOut
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn ProgramExit::equal(Self, Self) -> Bool
 #deprecated
@@ -484,6 +503,7 @@ pub fn ProgramExit::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn ProgramExit::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ProgramOptions {
   alternate_screen : Bool
   mouse_mode : MouseMode
@@ -494,7 +514,7 @@ pub(all) struct ProgramOptions {
   renderer_fps : Int32
   max_messages_per_frame : Int32
   resize_poll_millis : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn ProgramOptions::alternate_screen(Self, Bool) -> Self
 pub fn ProgramOptions::bracketed_paste(Self, Bool) -> Self
 pub fn ProgramOptions::default() -> Self
@@ -523,10 +543,11 @@ pub(all) struct ProgramRunResult[Model] {
   limit_reached : Bool
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ProgramRuntimeResult[Model] {
   model : Model
   exit : ProgramExit
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn[Model : Eq] ProgramRuntimeResult::equal(Self[Model], Self[Model]) -> Bool
 #deprecated
@@ -534,10 +555,11 @@ pub fn[Model : Eq] ProgramRuntimeResult::not_equal(Self[Model], Self[Model]) -> 
 #deprecated
 pub fn[Model : @debug.Debug] ProgramRuntimeResult::to_repr(Self[Model]) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Size {
   width : Int32
   height : Int32
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn Size::equal(Self, Self) -> Bool
 #deprecated
@@ -545,6 +567,7 @@ pub fn Size::not_equal(Self, Self) -> Bool
 #deprecated
 pub fn Size::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Style {
   fg : Color
   bg : Color
@@ -564,7 +587,7 @@ pub(all) struct Style {
   align_set : Bool
   clip_width : Int32
   clip_height : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Style::align(Self, horizontal? : Align, vertical? : Align) -> Self
 pub fn Style::bg(Self, Color) -> Self
 pub fn Style::blink(Self) -> Self
@@ -605,6 +628,7 @@ pub fn[Msg] Sub::paste((String) -> Msg) -> Self[Msg]
 pub fn[Msg] Sub::resize((Size) -> Msg) -> Self[Msg]
 pub fn[Msg] Sub::tick(Int32, Msg) -> Self[Msg]
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TerminalCommand {
   QuitProgram
   Repaint
@@ -624,7 +648,7 @@ pub(all) enum TerminalCommand {
   EnableFocusEvents
   DisableFocusEvents
   SetWindowTitle(String)
-} derive(Eq, @debug.Debug)
+}
 #deprecated
 pub fn TerminalCommand::equal(Self, Self) -> Bool
 #deprecated
