@@ -14,18 +14,20 @@ using @tui {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TextInput {
   value : String
   cursor : Int32
   placeholder : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TextInputMsg {
   TextInputKey(Key)
   TextInputSet(String)
   TextInputClear
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn TextInput::TextInput(
@@ -120,19 +122,21 @@ pub fn TextInput::view(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Textarea {
   lines : Array[String]
   row : Int32
   column : Int32
   placeholder : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TextareaMsg {
   TextareaKey(Key)
   TextareaSet(String)
   TextareaClear
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Textarea::Textarea(
@@ -346,18 +350,20 @@ pub fn Textarea::view(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct List {
   items : Array[String]
   selected : Int32
   offset : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ListMsg {
   ListMove(Int32, Int32)
   ListPage(Int32, Int32)
   ListSelect(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn List::List(
@@ -437,10 +443,11 @@ pub fn List::view(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct TableColumn {
   title : String
   width : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn table(
@@ -483,16 +490,18 @@ pub fn table(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct Viewport {
   lines : Array[String]
   offset : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ViewportMsg {
   ViewportScroll(Int32, Int32)
   ViewportJump(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Viewport::Viewport(
@@ -591,10 +600,11 @@ pub fn timer(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct KeyBinding {
   keys : Array[Key]
   help : String
-} derive(Eq, Debug)
+}
 
 ///|
 fn key_binding_label(binding : KeyBinding) -> String {
@@ -634,18 +644,20 @@ pub fn tabs(
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct CommandPalette {
   input : TextInput
   items : Array[String]
   selected : Int32
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum CommandPaletteMsg {
   CommandPaletteKey(Key)
   CommandPaletteSelect(Int32)
   CommandPaletteSetInput(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn CommandPalette::CommandPalette(

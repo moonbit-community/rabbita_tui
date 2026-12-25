@@ -30,6 +30,7 @@ using @widgets {spinner, status_line}
 using @vector {type Vector}
 
 ///|
+#derive(Eq, Debug)
 struct LabModel {
   width : Int32
   height : Int32
@@ -41,9 +42,10 @@ struct LabModel {
   status : String
   last_key : String
   events : Vector[String]
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum LabMsg {
   Resize(Size)
   KeyPressed(Key)
@@ -55,7 +57,7 @@ enum LabMsg {
   TimeoutFinished(Int32)
   SuspendedDone
   ExecDone(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 fn initial_model() -> LabModel {

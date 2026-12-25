@@ -21,19 +21,21 @@ using @tui {
 using @widgets {keymap, progress, status_line}
 
 ///|
+#derive(Eq, Debug)
 struct CounterModel {
   count : Int32
   step : Int32
   width : Int32
   height : Int32
   status : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum CounterMsg {
   KeyPressed(Key)
   Resize(Size)
-} derive(Eq, Debug)
+}
 
 ///|
 fn initial_model() -> CounterModel {

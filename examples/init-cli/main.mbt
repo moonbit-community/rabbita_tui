@@ -37,6 +37,7 @@ using @widgets {
 using @vector {type Vector}
 
 ///|
+#derive(Eq, Debug)
 enum InitStep {
   Name
   Template
@@ -47,16 +48,18 @@ enum InitStep {
   Confirm
   Generating
   Done
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct TemplateInfo {
   name : String
   description : String
   files : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 struct InitModel {
   step : InitStep
   project_name : TextInput
@@ -71,15 +74,16 @@ struct InitModel {
   width : Int32
   height : Int32
   status : String
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 enum InitMsg {
   KeyPressed(Key)
   Pasted(String)
   GenerateTick
   Resize(Size)
-} derive(Eq, Debug)
+}
 
 ///|
 fn initial_model() -> InitModel {

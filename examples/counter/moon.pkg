@@ -1,7 +1,6 @@
 import {
   "moonbit-community/rabbita_tui" @tui,
   "moonbit-community/rabbita_tui/widgets",
-  "moonbitlang/async",
 }
 
 import {
