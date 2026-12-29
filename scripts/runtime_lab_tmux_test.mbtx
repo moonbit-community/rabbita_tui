@@ -1,0 +1,373 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+/// End-to-end tmux regression test for `examples/runtime-lab`.
+///
+/// Run from the repository root:
+///
+///   moon run --target native scripts/runtime_lab_tmux_test.mbtx
+///
+/// Environment variables:
+///   BUILD_DIR  Target build directory (default: /tmp/moonbit-tui-runtime-lab-build)
+///   EXE        Destination executable path (default: /tmp/moonbit-tui-runtime-lab.exe)
+///   SOCKET     tmux socket path (default: /tmp/moonbit-tui-runtime-lab.sock)
+const SESSION : String = "runtime-lab"
+
+///|
+const DEFAULT_BUILD_DIR : String = "/tmp/moonbit-tui-runtime-lab-build"
+
+///|
+const DEFAULT_EXE : String = "/tmp/moonbit-tui-runtime-lab.exe"
+
+///|
+const DEFAULT_SOCKET : String = "/tmp/moonbit-tui-runtime-lab.sock"
+
+///|
+fn env_or_default(name : String, fallback : String) -> String {
+  match @env.get_env_var(name) {
+    Some(value) if value != "" => value
+    _ => fallback
+  }
+}
+
+///|
+async fn write_stderr(message : String) -> Unit {
+  @stdio.stderr.text.write(message) catch {
+    _ => ()
+  }
+}
+
+///|
+async fn kill_server(socket : String) -> Unit {
+  try
+    @process.run(
+      "tmux",
+      ["-S", socket, "kill-server"],
+      stdout=Discard,
+      stderr=Discard,
+      accepted_exit_code=_ => true,
+    )
+    |> ignore
+  catch {
+    _ => ()
+  }
+}
+
+///|
+async fn[T] fail_test(socket : String, message : String) -> T {
+  write_stderr("runtime-lab tmux regression failed: \{message}\n")
+  try {
+    let result = @process.run(
+      "tmux",
+      ["-S", socket, "capture-pane", "-ep", "-S", "-200", "-t", SESSION],
+      stdout=Collect,
+      stderr=Discard,
+      accepted_exit_code=_ => true,
+    )
+    let captured = result.stdout_text() catch { _ => "" }
+    if captured != "" {
+      write_stderr(captured)
+    }
+  } catch {
+    _ => ()
+  }
+  kill_server(socket)
+  @env.exit(1)
+}
+
+///|
+fn parse_artifacts_json(text : StringView) -> String? {
+  let parsed = @json.parse(text) catch { _ => return None }
+  match parsed {
+    { "artifacts_path": Array(paths), .. } => {
+      let mut first : String? = None
+      for item in paths {
+        match item {
+          String(path) => {
+            if path.has_suffix("runtime-lab.exe") {
+              return Some(path)
+            }
+            if first is None {
+              first = Some(path)
+            }
+          }
+          _ => ()
+        }
+      }
+      first
+    }
+    _ => None
+  }
+}
+
+///|
+fn extract_artifact_path(output : String) -> String? {
+  let trimmed = output.trim()
+  if parse_artifacts_json(trimmed) is Some(path) {
+    return Some(path)
+  }
+  let mut found : String? = None
+  for line in output.split("\n") {
+    let candidate = line.trim()
+    if parse_artifacts_json(candidate) is Some(path) {
+      found = Some(path)
+    }
+  }
+  found
+}
+
+///|
+async fn build_example(
+  build_dir : String,
+  exe : String,
+  socket : String,
+) -> Unit {
+  let result = @process.run(
+    "moon",
+    [
+      "run", "examples/runtime-lab", "--target", "native", "--target-dir", build_dir,
+      "--build-only",
+    ],
+    stdout=Collect,
+    stderr=Collect,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => fail_test(socket, "failed to run moon build: \{err}")
+  }
+  let stdout = result.stdout_text() catch { _ => "" }
+  let stderr = result.stderr_text() catch { _ => "" }
+  if result.exit_code != 0 {
+    let detail = if stderr.trim() != "" { stderr.trim() } else { stdout.trim() }
+    fail_test(
+      socket,
+      "building examples/runtime-lab failed (exit \{result.exit_code}): \{detail}",
+    )
+  }
+  guard extract_artifact_path(stdout) is Some(artifact_path) else {
+    fail_test(
+      socket, "could not locate built runtime-lab executable in moon output",
+    )
+  }
+  if artifact_path != exe {
+    let binary = @fs.read_binary(artifact_path) catch {
+      err =>
+        fail_test(
+          socket,
+          "failed to read built executable \{artifact_path}: \{err}",
+        )
+    }
+    @fs.remove(exe, allow_missing=true) catch {
+      err =>
+        fail_test(socket, "failed to remove previous executable \{exe}: \{err}")
+    }
+    @fs.write_binary(
+      exe,
+      binary,
+      create_mode=CreateOrTruncate,
+      permission=0o755,
+    ) catch {
+      err => fail_test(socket, "failed to write executable \{exe}: \{err}")
+    }
+    @fs.chmod(exe, 0o755) catch {
+      err => fail_test(socket, "failed to chmod executable \{exe}: \{err}")
+    }
+  }
+}
+
+///|
+async fn require_tmux(socket : String) -> Unit {
+  let result = @process.run("tmux", ["-V"], stdout=Discard, stderr=Discard, accepted_exit_code=_ => {
+    true
+  }) catch {
+    _ => fail_test(socket, "tmux is required")
+  }
+  if result.exit_code != 0 {
+    fail_test(socket, "tmux is required")
+  }
+}
+
+///|
+async fn start_session(socket : String, exe : String) -> Unit {
+  let result = @process.run(
+    "tmux",
+    [
+      "-S",
+      socket,
+      "new-session",
+      "-d",
+      "-s",
+      SESSION,
+      "-x",
+      "88",
+      "-y",
+      "24",
+      exe,
+    ],
+    stdout=Discard,
+    stderr=Collect,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => fail_test(socket, "failed to start tmux session: \{err}")
+  }
+  if result.exit_code != 0 {
+    let stderr = result.stderr_text() catch { _ => "" }
+    fail_test(
+      socket,
+      "tmux new-session failed (exit \{result.exit_code}): \{stderr.trim()}",
+    )
+  }
+}
+
+///|
+async fn capture(socket : String) -> String {
+  let result = @process.run(
+    "tmux",
+    ["-S", socket, "capture-pane", "-ep", "-S", "-200", "-t", SESSION],
+    stdout=Collect,
+    stderr=Collect,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => fail_test(socket, "failed to capture tmux pane: \{err}")
+  }
+  if result.exit_code != 0 {
+    let stderr = result.stderr_text() catch { _ => "" }
+    fail_test(
+      socket,
+      "tmux capture-pane failed (exit \{result.exit_code}): \{stderr.trim()}",
+    )
+  }
+  result.stdout_text() catch {
+    err => fail_test(socket, "failed to decode tmux pane output: \{err}")
+  }
+}
+
+///|
+async fn wait_screen_contains(
+  socket : String,
+  needle : String,
+  attempts~ : Int32 = 30,
+  delay_ms~ : Int32 = 100,
+) -> Unit {
+  for _ in 0..<attempts {
+    let screen = capture(socket)
+    if screen.contains(needle) {
+      return
+    }
+    @async.sleep(delay_ms)
+  }
+  fail_test(socket, "screen did not contain: \{needle}")
+}
+
+///|
+async fn send_literal(socket : String, keys : String) -> Unit {
+  let result = @process.run(
+    "tmux",
+    ["-S", socket, "send-keys", "-t", SESSION, "-l", keys],
+    stdout=Discard,
+    stderr=Collect,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => fail_test(socket, "failed to send tmux keys: \{err}")
+  }
+  if result.exit_code != 0 {
+    let stderr = result.stderr_text() catch { _ => "" }
+    fail_test(
+      socket,
+      "tmux send-keys failed (exit \{result.exit_code}): \{stderr.trim()}",
+    )
+  }
+}
+
+///|
+async fn send_ctrl_c(socket : String) -> Unit {
+  let result = @process.run(
+    "tmux",
+    ["-S", socket, "send-keys", "-t", SESSION, "C-c"],
+    stdout=Discard,
+    stderr=Collect,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => fail_test(socket, "failed to send C-c to tmux session: \{err}")
+  }
+  if result.exit_code != 0 {
+    let stderr = result.stderr_text() catch { _ => "" }
+    fail_test(
+      socket,
+      "tmux send-keys C-c failed (exit \{result.exit_code}): \{stderr.trim()}",
+    )
+  }
+}
+
+///|
+fn print_usage() -> Unit {
+  println(
+    "Usage: moon run --target native scripts/runtime_lab_tmux_test.mbtx [-- --build-only | --help]",
+  )
+  println("")
+  println("Environment variables:")
+  println("  BUILD_DIR  Target build directory (default: \{DEFAULT_BUILD_DIR})")
+  println("  EXE        Destination executable path (default: \{DEFAULT_EXE})")
+  println("  SOCKET     tmux socket path (default: \{DEFAULT_SOCKET})")
+}
+
+///|
+fn main {
+  let mut build_only = false
+  let args = @env.args()
+  for i in 1..<args.length() {
+    match args[i] {
+      "-h" | "--help" => {
+        print_usage()
+        return
+      }
+      "--build-only" => build_only = true
+      other => {
+        write_stderr("unknown argument: \{other}\n")
+        print_usage()
+        @env.exit(2)
+      }
+    }
+  }
+
+  let build_dir = env_or_default("BUILD_DIR", DEFAULT_BUILD_DIR)
+  let exe = env_or_default("EXE", DEFAULT_EXE)
+  let socket = env_or_default("SOCKET", DEFAULT_SOCKET)
+
+  if build_only {
+    build_example(build_dir, exe, socket)
+    return
+  }
+
+  require_tmux(socket)
+  build_example(build_dir, exe, socket)
+  kill_server(socket)
+  start_session(socket, exe)
+
+  wait_screen_contains(socket, "runtime-lab", attempts=80, delay_ms=100)
+  wait_screen_contains(socket, "Cmd::log/err_log", attempts=80, delay_ms=100)
+
+  send_literal(socket, "p")
+  wait_screen_contains(socket, "safe stdout/stderr emitted")
+
+  send_literal(socket, "\u{1b}[1;2A")
+  wait_screen_contains(socket, "shift+up")
+
+  send_literal(socket, "t")
+  wait_screen_contains(socket, "timed out", attempts=30, delay_ms=100)
+
+  send_literal(socket, "x")
+  wait_screen_contains(socket, "exec process exit 0", attempts=40, delay_ms=100)
+
+  send_ctrl_c(socket)
+  @async.sleep(200)
+  kill_server(socket)
+}
