@@ -764,7 +764,7 @@ fn fallback_snapshot() -> String {
 
 ///|
 #coverage.skip
-async fn main {
+fn main {
   let app = demo_app()
   app.run_with_options(
     ProgramOptions::inline()

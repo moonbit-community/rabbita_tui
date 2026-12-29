@@ -181,7 +181,7 @@ fn fallback_snapshot() -> String {
 
 ///|
 #coverage.skip
-async fn main {
+fn main {
   app().run_with_options(ProgramOptions::inline().hide_cursor(true)) catch {
     NotATty(_) => println(fallback_snapshot())
     NativeError(message) =>
