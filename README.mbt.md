@@ -562,7 +562,7 @@ assert_true(frame.to_string().contains("Ready"))
 The runtime lab includes a tmux regression test that drives a real terminal:
 
 ```bash
-scripts/runtime_lab_tmux_test.sh
+moon run --target native scripts/runtime_lab_tmux_test.mbtx
 ```
 
 ## Examples
@@ -635,7 +635,7 @@ Run:
 ```bash
 moon run --target native examples/runtime-lab
 moon run --target native examples/runtime-lab -- --snapshot
-scripts/runtime_lab_tmux_test.sh
+moon run --target native scripts/runtime_lab_tmux_test.mbtx
 ```
 
 ## Design Notes
