@@ -30,13 +30,12 @@ startup.
 
 ## Install
 
-Add the module and native async runtime dependency:
+Add the module dependency:
 
 ```json
 {
   "deps": {
-    "moonbit-community/rabbita_tui": "0.1.0",
-    "moonbitlang/async": "0.17.0"
+    "moonbit-community/rabbita_tui": "0.1.0"
   },
   "preferred-target": "native"
 }
@@ -48,7 +47,7 @@ In the package that uses the TUI:
 import {
   "moonbit-community/rabbita_tui" @tui,
   "moonbit-community/rabbita_tui/widgets" @widgets,
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 }
 
 supported_targets = "+native"

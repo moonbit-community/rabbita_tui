@@ -2,10 +2,6 @@ name = "moonbit-community/rabbita_tui"
 
 version = "0.1.3"
 
-import {
-  "moonbitlang/async@0.22.4",
-}
-
 readme = "README.mbt.md"
 
 repository = "https://github.com/moonbit-community/rabbita_tui"
