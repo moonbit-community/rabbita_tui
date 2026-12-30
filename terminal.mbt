@@ -303,7 +303,7 @@ async fn[Model, Msg] Program::run_with_runtime_control(
         handle_runtime_item(self, emit, queue, group, item, options, state) {
         Some(exit) => {
           state.exit = exit
-          group.return_immediately(())
+          group.return_immediately()
           break
         }
         None => ()
@@ -321,7 +321,7 @@ async fn[Model, Msg] Program::run_with_runtime_control(
               ) {
               Some(exit) => {
                 state.exit = exit
-                group.return_immediately(())
+                group.return_immediately()
                 break
               }
               None => ()
@@ -604,7 +604,7 @@ async fn[Model, Msg] handle_runtime_item(
   program : Program[Model, Msg],
   emit : Emit[Msg],
   queue : @aqueue.Queue[RuntimeItem[Msg]],
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
   item : RuntimeItem[Msg],
   options : ProgramOptions,
   state : RuntimeState,
@@ -636,7 +636,7 @@ async fn[Model, Msg] handle_runtime_msg(
   program : Program[Model, Msg],
   emit : Emit[Msg],
   queue : @aqueue.Queue[RuntimeItem[Msg]],
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
   msg : Msg,
   options : ProgramOptions,
   state : RuntimeState,
@@ -674,7 +674,7 @@ async fn[Model, Msg] run_runtime_cmd(
   program : Program[Model, Msg],
   cmd : Cmd,
   queue : @aqueue.Queue[RuntimeItem[Msg]],
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
   options : ProgramOptions,
   state : RuntimeState,
 ) -> Unit {
@@ -906,12 +906,12 @@ async fn[Msg] watch_terminal_resize(
 async fn[Model, Msg] read_terminal_input(
   program : Program[Model, Msg],
   queue : @aqueue.Queue[RuntimeItem[Msg]],
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
 ) -> Unit {
   let mut decoder = InputDecoder::new()
   let mut pending_idle = 0
   while true {
-    match @stdio.stdin.read_some(max_len=32) {
+    match @stdio.stdin.read() {
       None => {
         if decoder.has_pending() && decoder.pending_is_lone_escape() {
           pending_idle += 1
@@ -939,7 +939,7 @@ async fn[Model, Msg] read_terminal_input(
 async fn[Model, Msg] dispatch_input_events(
   program : Program[Model, Msg],
   queue : @aqueue.Queue[RuntimeItem[Msg]],
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
   events : Array[Event],
 ) -> Unit {
   ignore(group)
@@ -952,10 +952,10 @@ async fn[Model, Msg] dispatch_input_events(
 
 ///|
 #coverage.skip
-fn[Msg, X] Sub::start(
+fn[Msg] Sub::start(
   self : Sub[Msg],
   emit : Emit[Msg],
-  group : @async.TaskGroup[X],
+  group : @async.TaskGroup,
 ) -> Unit {
   match self {
     NoSub => ()
